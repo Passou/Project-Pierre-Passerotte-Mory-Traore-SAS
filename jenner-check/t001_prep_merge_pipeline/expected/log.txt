@@ -1,0 +1,235 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Sample rows taken from CLIENTS1.txt / CONTRATS1.txt replace the PROC IMPORT steps */
+4          libname stat '.';
+NOTE: Libref STAT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_0bef6c00a7e5441f88c5797798c69036
+5          data Stat.Clients;
+6            infile datalines dlm='09'x dsd truncover;
+7            input nusoc cdepso cvilso $ sexsoc bgesso aadhso anaiso mnaiso jnaiso cspsoc consoc $ qualso $ sitpav $ asaiso msaiso jsaiso sitmat $ nbenf accmai accsms;
+8          datalines;
+33         ;
+34         run;
+
+NOTE: The data set STAT.CLIENTS has 24 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35         data Stat.Contrats;
+36           infile datalines dlm='09'x dsd truncover;
+37           input nusoc nucon cateco $ usagco g01co g02co g03co g04co g05co g06co g07co g08co g09co g10co g11co g12co g13co g14co g15co g16co g17co g18co g19co g21co g22co g23co g24co g25co g26co g27co g28co form classe $ bomaco fracco $ cylin apcomm $ pf utimot $ acircu mcircu prmaco aefdco mefdco jefdco idpaco;
+38         datalines;
+110        ;
+111        run;
+
+NOTE: The data set STAT.CONTRATS has 71 observations and 46 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112
+113        proc sort data=Stat.Clients ;
+114        by nusoc ;
+115        run;
+NOTE: There were 24 observations read from the data set STAT.CLIENTS.
+NOTE: The data set STAT.CLIENTS has 24 observations and 20 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+116        proc sort data=Stat.Contrats ;
+117        by nusoc ;
+118        run;
+NOTE: There were 71 observations read from the data set STAT.CONTRATS.
+NOTE: The data set STAT.CONTRATS has 71 observations and 46 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+119
+120        DATA fusion ;
+121         MERGE Stat.Clients (In=A) Stat.Contrats (IN=B);
+122         BY nusoc ;
+123         If A ;
+124        RUN ;
+
+NOTE: There were 24 observations read from the data set STAT.CLIENTS.
+NOTE: There were 71 observations read from the data set STAT.CONTRATS.
+NOTE: The data set WORK.FUSION has 71 observations and 65 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+125
+126
+127
+128        Data RENAMED;
+129        set fusion (rename=( nusoc=num_client nucon=num_contrat cateco=cat_contrat usagco=usage form=formule BOMACO=Bonus FRACCO=Fractionnement PRMACO=Prime ASAISO=Annee_saisie MSAISO=Mois_saisie JSAISO=Joursaisie ));
+130
+131        Annee = year(date());
+132        run;
+
+NOTE: There were 71 observations read from the data set WORK.FUSION.
+NOTE: The data set WORK.RENAMED has 71 observations and 66 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+133        /** On crée une variable age du véhicule ainsi que l'age du sociétaire**/
+134        data Base1;
+135        set renamed;
+136        age_vehicule = Annee - acircu ;
+137        age_soc = Annee - anaiso;
+138        run;
+
+NOTE: There were 71 observations read from the data set WORK.RENAMED.
+NOTE: The data set WORK.BASE1 has 71 observations and 68 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+139        data Base2;
+140        length bonus_en_tranche $10.;
+141        set Base1;
+142        If Bonus=0.5 then bonus_en_tranche = '0.5';
+143        Else if  0.5<Bonus<0.75 then bonus_en_tranche = ']0.5-0.75[';
+144        Else if  0.76<Bonus<1 then bonus_en_tranche = ']0.76-1[';
+145        Else if Bonus = 1 then bonus_en_tranche= '1';
+146        Else bonus_en_tranche='Plus de 1';
+147
+148        run;
+
+NOTE: There were 71 observations read from the data set WORK.BASE1.
+NOTE: The data set WORK.BASE2 has 71 observations and 69 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+149        data Base3;
+150        set Base2;
+151        If bonus_en_tranche='0.5' then nouvelle_prime= Prime-Prime*(0.1);
+152        Else If  bonus_en_tranche=']0.5-0.75[' then nouvelle_prime= Prime-Prime*(0.05);
+153        Else If bonus_en_tranche in (']0.76-1[' '1' ) then nouvelle_prime= Prime;
+154        Else If bonus_en_tranche='Plus de 1' then nouvelle_prime=Prime+32;
+155        run;
+
+NOTE: There were 71 observations read from the data set WORK.BASE2.
+NOTE: The data set WORK.BASE3 has 71 observations and 70 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+156        /** Ici, on renomme sitpav, qualso et sexe **/
+157        data Base4;
+158        length sitpav $50.;
+159        length qualso $50.;
+160        length sexe $50.;
+161        set Base3;
+162        If sitpav in ('I' 'M' 'S') then Magazine = 'Abonné';
+163        Else if  sitpav in ('R' 'N') then Magazine = 'Non Abonné';
+164        If qualso in ('C' 'F' 'G', 'H') then Qualite = 'Partenaire';
+165        Else if  qualso ='N' then Qualite = 'Non Partenaire';
+166        If sexsoc='1' then sexe='Homme';
+167        Else if sexsoc='2' then sexe='Femme';
+168        Else if sexsoc='3' then sexe='Personne morale';
+169        run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      166:11   167:16   168:16
+
+NOTE: There were 71 observations read from the data set WORK.BASE3.
+NOTE: The data set WORK.BASE4 has 71 observations and 73 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+170
+171        data Base5;
+172         set Base4;
+173         rename aefdco= a_effet_contrat;
+174         rename mefdco= mois_effet_contrat;
+175         rename jefdco= j_effet_contrat ;
+176         rename idpaco= partenariat;
+177         rename cdepso= departement;
+178         rename cvilso= ville;
+179         rename sexsoc= sexe;
+180         rename  bgesso= bureau_R;
+181         rename aadhso= an_adhesion;
+182         rename anaiso= an_naissance;
+183         rename mnaiso= moi_naissance;
+184         rename jnaiso= j_naissance;
+185         rename cspsoc= c_socio_pro;
+186         rename consoc= list_contrat;
+187         rename qualso= qualite;
+188         rename sitpav= A_magazine;
+189          rename asaiso= an_s_client;
+190          rename msaiso= moi_s_client;
+191          rename jsaiso= j_s_client;
+192          rename sitmat= s_matrimonial;
+193          rename nbenf= nb_enfants;
+194          rename accmai= par_mail;
+195          rename accsms= par_sms;
+196        rename  g01co = respons_civile;
+197          rename g02co= defense_recours;
+198          rename g03co= vol ;
+199          rename g04co= Incendie ;
+200          rename  g05co = cata_naturelle ;
+201          rename  g06co = Bris_de_glace;
+202          rename  g09co = Dommage_tt_accid;
+203        rename  g10co = outil_travail;
+204        rename  g13co = corp_1;
+205        rename  g15co = corp_3 ;
+206        rename  g16co = corp_scolaire;
+207        rename  g17co = cata_techno;
+208        rename  g18co = objets_transportes;
+209        rename  g19co = assist_vehicule;
+210        rename  g21co = assist_perso;
+211        rename  g22co = rc_hors_circul;
+212        rename  g23co = accessoires_vol;
+213        rename  g25co = accessoires_dommage;
+214        rename  g26co = equipement;
+215        rename  g28co = moto_transportee;
+216        run ;
+WARNING: The variable asaiso in the DROP, KEEP, or RENAME list has never been referenced.
+WARNING: The variable msaiso in the DROP, KEEP, or RENAME list has never been referenced.
+WARNING: The variable jsaiso in the DROP, KEEP, or RENAME list has never been referenced.
+WARNING: Variable Qualite already exists on file WORK.BASE5.
+WARNING: Variable sexe already exists on file WORK.BASE5.
+
+NOTE: There were 71 observations read from the data set WORK.BASE4.
+NOTE: The data set WORK.BASE5 has 71 observations and 73 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+217        /** Ici, on supprime les variables qui ne nous intéressent pas ainsi que les variables que nous avons renomés **/
+218        data Base_finale;
+219        set Base5;
+220        drop g07co g08co g11co g12co g24co g14co g27co mnaiso jnaiso sitpav qualso sexsoc idpaco mcircu partenariat  ;
+221        run;
+WARNING: The variable mnaiso in the DROP, KEEP, or RENAME list has never been referenced.
+WARNING: The variable jnaiso in the DROP, KEEP, or RENAME list has never been referenced.
+WARNING: The variable sitpav in the DROP, KEEP, or RENAME list has never been referenced.
+WARNING: The variable idpaco in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: There were 71 observations read from the data set WORK.BASE5.
+NOTE: The data set WORK.BASE_FINALE has 71 observations and 62 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+222

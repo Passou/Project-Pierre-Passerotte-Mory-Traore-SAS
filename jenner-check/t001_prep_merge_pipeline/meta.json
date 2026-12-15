@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_prep_merge_pipeline",
+  "source_file": "Projet_PierrePasserotte_MoryTraore.sas",
+  "source_blob_sha": "0690552328c04292a949fe8d9c302fadb5d391b5",
+  "source_commit": "4fc607699876854482576454361cbc1c424dcd09",
+  "notes": "Original script with the PROC IMPORT steps replaced by inline sample rows (24 clients, 71 contracts) taken from CLIENTS1.txt and CONTRATS1.txt; analysis steps unchanged."
+}

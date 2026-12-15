@@ -1,0 +1,28 @@
+{
+  "_captured_at": "2026-12-15T10:26:44.964346Z",
+  "_captured_run_id": "r_c46874b5bb7c4743892eb0f55afcfcd2",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.FUSION has 71 observations and 65 variables.",
+    "NOTE: The data set WORK.BASE_FINALE has 71 observations and 62 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "The variable asaiso in the DROP, KEEP, or RENAME list has never been referenced.",
+      "The variable msaiso in the DROP, KEEP, or RENAME list has never been referenced.",
+      "The variable jsaiso in the DROP, KEEP, or RENAME list has never been referenced.",
+      "Variable Qualite already exists on file WORK.BASE5.",
+      "Variable sexe already exists on file WORK.BASE5.",
+      "The variable mnaiso in the DROP, KEEP, or RENAME list has never been referenced.",
+      "The variable jnaiso in the DROP, KEEP, or RENAME list has never been referenced.",
+      "The variable sitpav in the DROP, KEEP, or RENAME list has never been referenced.",
+      "The variable idpaco in the DROP, KEEP, or RENAME list has never been referenced."
+    ]
+  }
+}

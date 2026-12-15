@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_prime_distribution_by_genre_contract",
+  "source_file": "visualisation_projet_Passerotte_Mory.sas",
+  "source_blob_sha": "10b3ea82b9481f06d0ea0a09ab7d18129a601f5d",
+  "source_commit": "4fc607699876854482576454361cbc1c424dcd09",
+  "notes": "Original script with the PROC IMPORT steps replaced by inline sample rows (24 clients, 71 contracts) taken from CLIENTS1.txt and CONTRATS1.txt; analysis steps unchanged."
+}
