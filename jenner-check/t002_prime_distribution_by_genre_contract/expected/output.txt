@@ -1,0 +1,208 @@
+                        Genre=Femme
+
+
+
+      Fitted Normal Distribution for nouvelle_prime
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        317.3176
+Std Dev     Sigma      243.742
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D        0.2535292   Pr > D         0.022
+Cramer-von Mises    W-Sq    0.16505668   Pr > W-Sq      0.014
+Anderson-Darling    A-Sq    0.92195054   Pr > A-Sq      0.014
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      0.00000   -249.71114
+     5.0      0.00000    -83.60236
+    10.0    104.40000      4.94962
+    25.0    168.07500    152.91609
+    50.0    223.31700    317.31758
+    75.0    539.34300    481.71907
+    90.0    683.27100    629.68554
+    95.0    698.88650    718.23751
+    99.0    698.88650    884.34629
+
+
+                        Genre=Homme
+
+
+
+      Fitted Normal Distribution for nouvelle_prime
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        387.8301
+Std Dev     Sigma     406.5783
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.17007019   Pr > D        <0.010
+Cramer-von Mises    W-Sq    0.48259608   Pr > W-Sq     <0.005
+Anderson-Darling    A-Sq    2.99308962   Pr > A-Sq     <0.005
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      0.00000   -558.01242
+     5.0      0.00000   -280.93166
+    10.0      0.00000   -133.22093
+    25.0    169.06500    113.59722
+    50.0    278.91525    387.83010
+    75.0    523.31000    662.06299
+    90.0    863.60000    908.88114
+    95.0   1021.08600   1056.59187
+    99.0   2654.29000   1333.67263
+
+                        cat_contrat=A
+
+
+
+      Fitted Normal Distribution for nouvelle_prime
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        446.0593
+Std Dev     Sigma     363.1704
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.15417654   Pr > D        >0.150
+Cramer-von Mises    W-Sq     0.0557269   Pr > W-Sq     >0.250
+Anderson-Darling    A-Sq     0.4062134   Pr > A-Sq     >0.250
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      0.00000   -398.80150
+     5.0      0.00000   -151.30294
+    10.0      0.00000    -19.36237
+    25.0    168.07500    201.10453
+    50.0    434.94000    446.05927
+    75.0    698.88650    691.01400
+    90.0    993.87000    911.48090
+    95.0   1032.06000   1043.42147
+    99.0   1032.06000   1290.92003
+
+
+                        cat_contrat=C
+
+
+
+      Fitted Normal Distribution for nouvelle_prime
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu         246.576
+Std Dev     Sigma     151.9362
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.22362815   Pr > D        >0.150
+Cramer-von Mises    W-Sq    0.05126525   Pr > W-Sq     >0.250
+Anderson-Darling    A-Sq    0.32434552   Pr > A-Sq     >0.250
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      0.00000   -106.88039
+     5.0      0.00000     -3.33676
+    10.0      0.00000     51.86196
+    25.0    217.31000    144.09661
+    50.0    285.36000    246.57600
+    75.0    341.87000    349.05539
+    90.0    388.34000    441.29004
+    95.0    388.34000    496.48876
+    99.0    388.34000    600.03239
+
+
+                        cat_contrat=M
+
+
+
+      Fitted Normal Distribution for nouvelle_prime
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        366.5785
+Std Dev     Sigma     402.1816
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.18102252   Pr > D        <0.010
+Cramer-von Mises    W-Sq     0.5538119   Pr > W-Sq     <0.005
+Anderson-Darling    A-Sq    3.48678089   Pr > A-Sq     <0.005
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      0.00000   -569.03573
+     5.0      0.00000   -294.95129
+    10.0     45.67000   -148.83790
+    25.0    165.57300     95.31119
+    50.0    254.60000    366.57854
+    75.0    523.31000    637.84589
+    90.0    654.19200    881.99497
+    95.0    863.60000   1028.10837
+    99.0   2654.29000   1302.19281
+
+
+                               Distribution de la nouvelle prime en fonction du contrat                                2
+                                                                                  10:26 Tuesday, December 15, 2026
+
+                                                  The MEANS Procedure
+
+               Variable                N            Mean         Std Dev         Minimum         Maximum
+               -----------------------------------------------------------------------------------------
+               respons_civile         71       1.0000000       0.0000000       1.0000000       1.0000000
+               defense_recours        71       1.0000000       0.0000000       1.0000000       1.0000000
+               vol                    71       0.6056338       0.4921926       0.0000000       1.0000000
+               Incendie               71       0.6056338       0.4921926       0.0000000       1.0000000
+               cata_naturelle         71       0.6056338       0.4921926       0.0000000       1.0000000
+               Bris_de_glace          71       0.6056338       0.4921926       0.0000000       1.0000000
+               Dommage_tt_accid       71       0.2676056       0.4458618       0.0000000       1.0000000
+               outil_travail          71       0.0000000       0.0000000       0.0000000       0.0000000
+               corp_1                 71       0.4366197       0.5273219       0.0000000       2.0000000
+               corp_3                 71       0.0000000       0.0000000       0.0000000       0.0000000
+               corp_scolaire          71       0.0422535       0.2025988       0.0000000       1.0000000
+               cata_techno            71       0.5774648       0.4974786       0.0000000       1.0000000
+               objets_transportes     71       0.0000000       0.0000000       0.0000000       0.0000000
+               assist_vehicule        71       1.0000000       0.0000000       1.0000000       1.0000000
+               assist_perso           71       1.0000000       0.0000000       1.0000000       1.0000000
+               rc_hors_circul         71       0.0000000       0.0000000       0.0000000       0.0000000
+               accessoires_vol        71       0.0140845       0.1186782       0.0000000       1.0000000
+               accessoires_dommage    71       0.0140845       0.1186782       0.0000000       1.0000000
+               equipement             71       0.6901408       0.4657268       0.0000000       1.0000000
+               moto_transportee       71       0.0000000       0.0000000       0.0000000       0.0000000
+               -----------------------------------------------------------------------------------------
+
